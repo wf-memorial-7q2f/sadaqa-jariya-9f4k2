@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأستاذ الدكتور وليد حسن فهمي — صدقة جارية</title>
+<meta name="description" content="صفحة صدقة جارية على روح الأستاذ الدكتور وليد حسن فهمي: قرآن يُقرأ له، وذكر ودعاء، وكلمة من طلابه ومحبيه.">
+<meta name="theme-color" content="#faf7f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الأستاذ الدكتور وليد حسن فهمي — صدقة جارية">
+<meta property="og:description" content="قرآن يُقرأ له، وذكر ودعاء، وكلمة من طلابه ومحبيه.">
+<meta property="og:image" content="img/walid-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+
+  <header class="cover">
+    <div class="cover-photo">
+      <img src="img/walid-cover.jpg" width="900" height="1350" alt="الأستاذ الدكتور وليد حسن فهمي جالساً إلى منصة في قاعة مؤتمرات، بزيه الأكاديمي، أمامه ميكروفون وباقات زهور وأعلام.">
+      <span class="ribbon" aria-hidden="true"></span>
+    </div>
+    <div class="cover-text">
+      <p class="eyebrow">صدقة جارية على روح</p>
+      <h1>الأستاذ الدكتور وليد حسن فهمي</h1>
+      <p class="role">أستاذ ورئيس قسم القانون الدولي العام، كلية الدراسات القانونية والمعاملات الدولية، جامعة فاروس بالإسكندرية</p>
+      <p class="dates">الاثنين ٢١ ديسمبر ٢٠٢٦ — ١٢ رجب ١٤٤٨</p>
+      <p class="cover-dua">اللهم اغفر له وارحمه، واجعل قبره روضة من رياض الجنة، وأسكنه الفردوس الأعلى.</p>
+    </div>
+  </header>
+
+  <section class="section" id="quran">
+    <div class="head">
+      <p class="eyebrow">اقرأ له</p>
+      <h2>القرآن أجرٌ يجري</h2>
+      <p class="lead">اختر سورة، واقرأ ما تيسّر، ثم احتسبها له.</p>
+    </div>
+    <div class="chips" id="surahChips" role="group" aria-label="اختر سورة"></div>
+    <form class="search" id="surahForm">
+      <label for="surahQuery">أو سورة أخرى: رقمها أو اسمها</label>
+      <div class="search-row">
+        <input id="surahQuery" type="text" inputmode="search" autocomplete="off" placeholder="مثال: ٣٦ أو يس">
+        <button class="btn btn-ghost" type="submit">اعرض السورة</button>
+      </div>
+    </form>
+    <p class="note" id="surahNote" hidden></p>
+    <div class="mushaf" id="mushaf" aria-live="polite">
+      <p class="mushaf-loading">جارٍ فتح المصحف…</p>
+    </div>
+    <p class="mushaf-meta" id="mushafMeta"></p>
+    <div class="counter-row">
+      <button class="count-btn" id="readBtn" type="button">
+        <span class="count-label">احتسب له قراءة</span>
+        <span class="count-value" id="readCount">٠</span>
+      </button>
+      <button class="btn btn-quiet" id="readReset" type="button">تصفير</button>
+    </div>
+    <p class="fineprint">العدد يُحفظ على جهازك أنت وحدك.</p>
+  </section>
+
+  <section class="section" id="dhikr">
+    <div class="head">
+      <p class="eyebrow">أذكار</p>
+      <h2>سبّح واحمد الله له</h2>
+      <p class="lead">كل تسبيحة تُهدى له.</p>
+    </div>
+    <div class="adhkar" id="adhkar"></div>
+    <div class="counter-row">
+      <button class="count-btn" id="tasbihCountBtn" type="button">
+        <span class="count-label">سبّح</span>
+        <span class="count-value" id="tasbihCount">٠</span>
+      </button>
+      <button class="btn btn-quiet" id="tasbihReset" type="button">تصفير</button>
+    </div>
+  </section>
+
+  <section class="section" id="dua">
+    <div class="head">
+      <p class="eyebrow">دعاء</p>
+      <h2>ادعُ له بدعوة صادقة</h2>
+      <p class="lead">الدعاء أبلغ ما يُهدى للميت.</p>
+    </div>
+    <div class="dua" id="duaText"></div>
+    <div class="counter-row">
+      <button class="count-btn" id="ameenBtn" type="button">
+        <span class="count-label">آمين</span>
+        <span class="count-value" id="ameenCount">٠</span>
+      </button>
+      <button class="btn btn-quiet" id="ameenReset" type="button">تصفير</button>
+    </div>
+  </section>
+
+  <section class="section" id="tributes">
+    <div class="head">
+      <p class="eyebrow">كلام طلابه</p>
+      <h2>كلمة تُهدى له</h2>
+      <p class="lead">اكتب دعوة أو ذكرى، وتظهر كلمتك لكل من يزور الصفحة.</p>
+    </div>
+    <form class="tribute-form" id="tributeForm" novalidate>
+      <label for="tributeName">اسمك</label>
+      <input id="tributeName" type="text" maxlength="40" autocomplete="name">
+      <label for="tributeBody">كلمتك</label>
+      <textarea id="tributeBody" rows="4" maxlength="600" placeholder="دعوة، أو ذكرى، أو كلمة وداع."></textarea>
+      <input class="honey" id="tributeHoney" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="tribute-actions">
+        <button class="btn btn-solid" id="tributeSubmit" type="submit">أرسل الكلمة</button>
+        <span class="fineprint">تظهر كلمتك مباشرة للجميع.</span>
+      </div>
+      <p class="note" id="tributeNote" role="status" hidden></p>
+    </form>
+    <ul class="tributes" id="tributeList"></ul>
+    <p class="fineprint" id="tributeEmpty" hidden>كن أول من يكتب له دعوة.</p>
+  </section>
+
+  <section class="section" id="about">
+    <div class="head">
+      <p class="eyebrow">نبذة</p>
+      <h2>من كان يعلمهم</h2>
+      <p class="lead">سيرة قصيرة، من مصادر منشورة.</p>
+    </div>
+    <div class="bio" id="bio"></div>
+  </section>
+
+  <section class="section" id="life">
+    <div class="head">
+      <p class="eyebrow">مسيرته</p>
+      <h2>محطات</h2>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="section" id="works">
+    <div class="head">
+      <p class="eyebrow">مؤلفاته</p>
+      <h2>ما تركه من علم</h2>
+      <p class="lead">عناوين كما نُشرت، مع رابط كل مصدر.</p>
+    </div>
+    <ul class="works" id="works"></ul>
+    <p class="fineprint">هذه القائمة ما أمكن التحقق منه من صفحات المجلات ودور النشر وبيانات التوثيق الرقمية، وله أبحاث أخرى غيرها.</p>
+  </section>
+
+  <section class="section section-last" id="colophon">
+    <div class="callout">
+      <h2>عن الصفحة</h2>
+      <p>جُمعت المعلومات من صفحته في جامعة فاروس، وسيرته المنشورة، وصفحات المجلات ودور النشر وبيانات التوثيق الرقمية، ورُوجعت في ٢١ ديسمبر ٢٠٢٦. ونص القرآن الكريم بالرسم العثماني من طبعة <bdi>quran-uthmani</bdi> عبر <bdi>api.alquran.cloud</bdi>.</p>
+    </div>
+    <p class="closing">صفحة من إعداد طلابه ومحبيه، صدقة جارية على روحه.</p>
+  </section>
+
+</main>
+
+<button class="fab" id="tasbihFab" type="button" aria-label="افتح السبحة" aria-expanded="false" aria-controls="tasbihSheet">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 2.6a2 2 0 0 1 1.9 1.4l.3 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="12" cy="13" r="7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.2 3.1" stroke-linecap="round"/>
+    <circle cx="12" cy="5.6" r="1.5" fill="currentColor"/>
+  </svg>
+  <span class="fab-count" id="fabCount" aria-hidden="true">٠</span>
+</button>
+
+<div class="sheet-wrap" id="tasbihSheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="السبحة">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <p class="sheet-title">سبحان الله وبحمده</p>
+    <button class="bead" id="beadBtn" type="button">
+      <span class="bead-count" id="beadCount">٠</span>
+      <span class="bead-hint">اضغط للتسبيح</span>
+    </button>
+    <div class="sheet-actions">
+      <button class="btn btn-quiet" id="beadReset" type="button">تصفير</button>
+      <button class="btn btn-ghost" data-close type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
