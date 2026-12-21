@@ -99,6 +99,21 @@ img {
 
 .cover-dua {
     grid-area: dua;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper-3);
+}
+
+.cover-dua-text {
+    font-size: 21px;
+    line-height: 1.9;
+}
+
+.cover-dua-note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--ink-3);
 }
 
 .cover-photo {
@@ -148,15 +163,7 @@ img {
     letter-spacing: 0.01em;
 }
 
-.cover-dua {
-    margin-top: 22px;
-    padding: 20px 22px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: var(--paper-3);
-    font-size: 21px;
-    line-height: 1.9;
-}
+
 
 /* ---------- sections ---------- */
 
