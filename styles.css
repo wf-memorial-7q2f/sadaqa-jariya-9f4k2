@@ -52,7 +52,7 @@ body {
 main {
     max-width: 760px;
     margin: 0 auto;
-    padding: 0 20px 96px;
+    padding: 0 20px calc(118px + env(safe-area-inset-bottom, 0px));
 }
 
 h1,
@@ -135,10 +135,9 @@ img {
     position: absolute;
     top: 0;
     left: 0;
-    width: 132px;
-    height: 132px;
+    width: 124px;
+    height: 124px;
     pointer-events: none;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
 }
 
 .cover-text {
@@ -652,11 +651,30 @@ bdi {
 
 /* ---------- floating tasbih ---------- */
 
-.fab {
+.fab-dock {
     position: fixed;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    left: 18px;
+    inset-inline: 0;
+    bottom: 0;
     z-index: 40;
+    height: calc(88px + env(safe-area-inset-bottom, 0px));
+    padding: 0 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        var(--paper) 0%,
+        var(--paper) 52%,
+        rgba(250, 247, 240, 0.92) 72%,
+        rgba(250, 247, 240, 0) 100%
+    );
+}
+
+.fab {
+    position: relative;
+    pointer-events: auto;
+    flex: 0 0 auto;
     width: 60px;
     height: 60px;
     padding: 0;
@@ -670,6 +688,12 @@ bdi {
     place-items: center;
     transition: transform 0.18s var(--ease), box-shadow 0.2s var(--ease);
     -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 820px) {
+    .fab-dock {
+        padding-inline: max(20px, calc((100vw - 760px) / 2));
+    }
 }
 
 .fab svg {
