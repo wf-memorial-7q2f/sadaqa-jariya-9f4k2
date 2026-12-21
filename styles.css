@@ -454,6 +454,7 @@ textarea {
 /* ---------- tributes ---------- */
 
 .tribute-form {
+    position: relative;
     padding: 22px;
     border: 1px solid var(--line);
     border-radius: 20px;
@@ -467,10 +468,16 @@ textarea {
 
 .honey {
     position: absolute;
-    left: -9999px;
     width: 1px;
     height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
     opacity: 0;
+    pointer-events: none;
 }
 
 .tribute-actions {
