@@ -409,10 +409,43 @@
         sections.forEach((section) => observer.observe(section));
     }
 
+    /* ---------- the tasbih bar steps aside for form controls ---------- */
+
+    function initDock() {
+        const dock = document.querySelector('.fab-dock');
+        if (!dock) return;
+        const sel = '.tribute-form input:not(.honey), .tribute-form textarea, .tribute-form button';
+        let queued = false;
+
+        function check() {
+            queued = false;
+            const rect = dock.getBoundingClientRect();
+            const band = window.innerHeight - (rect.height || 68);
+            let hit = false;
+            document.querySelectorAll(sel).forEach((el) => {
+                const r = el.getBoundingClientRect();
+                if (!r.width || !r.height) return;
+                if (r.bottom > band - 6 && r.top < window.innerHeight) hit = true;
+            });
+            dock.classList.toggle('is-tucked', hit);
+        }
+
+        function onScroll() {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(check);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', check);
+        check();
+    }
+
     /* ---------- boot ---------- */
 
     initCounters();
     initTasbih();
+    initDock();
     initTributes();
     initReveal();
     initReader();

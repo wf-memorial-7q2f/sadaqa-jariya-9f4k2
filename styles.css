@@ -666,6 +666,13 @@ bdi {
     backdrop-filter: blur(14px) saturate(1.08);
     border-top: 1px solid rgba(230, 221, 204, 0.85);
     box-shadow: 0 -8px 22px rgba(43, 39, 36, 0.045);
+    transition: transform 0.26s var(--ease), opacity 0.22s var(--ease);
+}
+
+.fab-dock.is-tucked {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .tasbih-pill {
