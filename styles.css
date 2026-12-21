@@ -83,7 +83,22 @@ img {
 /* ---------- cover ---------- */
 
 .cover {
+    display: grid;
+    grid-template-areas: 'text' 'photo' 'dua';
+    gap: 20px;
     padding: 34px 0 10px;
+}
+
+.cover-text {
+    grid-area: text;
+}
+
+.cover-photo {
+    grid-area: photo;
+}
+
+.cover-dua {
+    grid-area: dua;
 }
 
 .cover-photo {
@@ -105,13 +120,10 @@ img {
     position: absolute;
     top: 0;
     left: 0;
-    width: 46%;
-    height: 30px;
-    background: linear-gradient(100deg, #0d0c0b 0%, #2b2724 46%, #151312 100%);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
-    transform: translate(-13%, -42%) rotate(-40deg);
-    transform-origin: center;
-    border-radius: 2px;
+    width: 132px;
+    height: 132px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
 }
 
 .cover-text {
@@ -885,11 +897,16 @@ bdi {
     }
 
     .cover {
-        display: grid;
         grid-template-columns: 300px 1fr;
-        gap: 34px;
+        grid-template-areas: 'photo text' 'photo dua';
+        grid-template-rows: auto 1fr;
+        gap: 20px 34px;
         align-items: start;
         padding-top: 56px;
+    }
+
+    .cover-dua {
+        align-self: start;
     }
 
     .cover-photo img {
